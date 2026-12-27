@@ -1,0 +1,118 @@
+/* Visual exclusivo do Caio Telles: vinho, dourado e serifa. Só vale na área dele.
+   Abre no escuro; ele pode trocar para o claro. As cores são as da estratégia de conteúdo dele. */
+:root[data-tema="caio-telles"] {
+  color-scheme: dark;
+  --vinho: #5e1622;
+  --vinho-claro: #8c3341;
+  --ouro: #d9ad5c;
+  --creme: #f8efe9;
+  --rosado: #e2c9c4;
+  --fundo: #14100f;
+  --superficie: #1d1716;
+  --tinta: #f3ece8;
+  --suave: #b5a8a3;
+  --linha: #382c2a;
+  --tracejado: #4d3c3a;
+  --destaque: #d9ad5c;
+  --destaque-forte: #d9ad5c;
+  --listrado: repeating-linear-gradient(135deg, #8c3341 0 2px, #33211f 2px 6px);
+  --feito: var(--vinho-claro);
+  --realce: var(--ouro);
+  --trilho: #ffffff14;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+}
+:root[data-tema="caio-telles"][data-modo="claro"] {
+  color-scheme: light;
+  --fundo: #fbf7f5;
+  --superficie: #ffffff;
+  --tinta: #1b1514;
+  --suave: #6b5f5c;
+  --linha: #e6dcda;
+  --tracejado: #d6bfbd;
+  --destaque-forte: #8a621a;
+  --listrado: repeating-linear-gradient(135deg, #b0848a 0 2px, #f0e3e3 2px 6px);
+  --feito: var(--vinho);
+  --realce: var(--vinho);
+  --trilho: #14111414;
+}
+:root[data-tema="caio-telles"] body { font-variant-numeric: lining-nums; }
+:root[data-tema="caio-telles"] :is(h1, h2, h3) { font-family: var(--serif); letter-spacing: -.01em; }
+:root[data-tema="caio-telles"] .marca span { background: var(--ouro); }
+
+/* entrada: a tela inteira em vinho */
+:root[data-tema="caio-telles"] .entrar { background: var(--vinho); color: var(--creme); }
+:root[data-tema="caio-telles"] .entrar form,
+:root[data-tema="caio-telles"] .entrar .cartao-entrada { padding: 24px 4px; border: 0; background: none; justify-items: stretch; text-align: center; }
+:root[data-tema="caio-telles"] .entrar .foto { justify-self: center; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ouro); padding: 3px; }
+:root[data-tema="caio-telles"] .entrar .assinatura { margin-bottom: -4px; }
+:root[data-tema="caio-telles"] .entrar h1 { font-size: clamp(2.4rem, 10vw, 3.1rem); line-height: 1.05; }
+:root[data-tema="caio-telles"] .entrar h1 em { color: var(--ouro); }
+:root[data-tema="caio-telles"] .entrar .sobre { color: var(--rosado); }
+:root[data-tema="caio-telles"] .entrar .campo { color: var(--rosado); text-align: left; }
+:root[data-tema="caio-telles"] .entrar .campo > input { background: #ffffff14; border-color: #ffffff40; color: #fff; }
+:root[data-tema="caio-telles"] .entrar .botao { background: var(--ouro); border-color: var(--ouro); color: #2e0b11; }
+:root[data-tema="caio-telles"] .entrar .marca { justify-self: center; margin-top: 8px; color: var(--creme); }
+:root[data-tema="caio-telles"] .entrar .erro { color: #ffc2b8; }
+:root[data-tema="caio-telles"] .entrar :focus-visible { outline-color: var(--ouro); }
+
+/* capa: faixa vinho de ponta a ponta */
+:root[data-tema="caio-telles"] :is(.topo, .abertura) { background: var(--vinho); color: var(--creme); box-shadow: 0 0 0 100vmax var(--vinho); clip-path: inset(0 -100vmax); }
+:root[data-tema="caio-telles"] .topo { border-bottom: 0; }
+:root[data-tema="caio-telles"] .topo .marca { color: var(--creme); }
+:root[data-tema="caio-telles"] .topo .sobre { margin-right: auto; color: var(--rosado); border-left-color: #ffffff33; }
+:root[data-tema="caio-telles"] .topo .botao { background: transparent; border-color: #ffffff4d; color: var(--creme); }
+:root[data-tema="caio-telles"] .topo .botao:hover { border-color: var(--ouro); }
+:root[data-tema="caio-telles"] :is(.topo, .abertura) :focus-visible { outline-color: var(--ouro); }
+
+:root[data-tema="caio-telles"] .abertura { padding-block: clamp(30px, 5vw, 52px) clamp(34px, 5vw, 52px); margin: -1px 0 26px; }
+:root[data-tema="caio-telles"] .autor { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+:root[data-tema="caio-telles"] .autor img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ouro); }
+:root[data-tema="caio-telles"] .autor strong { display: block; line-height: 1.25; }
+:root[data-tema="caio-telles"] .autor span { font-size: .88rem; color: var(--rosado); }
+:root[data-tema="caio-telles"] .assinatura { font: italic 500 1.15rem/1.3 var(--serif); color: var(--ouro); }
+:root[data-tema="caio-telles"] .abertura .assinatura { margin-bottom: 8px; }
+:root[data-tema="caio-telles"] .abertura h1 { font-size: clamp(2.9rem, 8vw, 4.8rem); line-height: 1.02; letter-spacing: -.02em; }
+:root[data-tema="caio-telles"] .abertura h1 em { display: inline; color: var(--ouro); }
+:root[data-tema="caio-telles"] .abertura .texto { color: var(--rosado); }
+:root[data-tema="caio-telles"] .abertura .sobre { color: var(--rosado); }
+:root[data-tema="caio-telles"] .meses button { color: var(--rosado); }
+:root[data-tema="caio-telles"] .meses button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--ouro); }
+
+/* blocos da timeline */
+:root[data-tema="caio-telles"] :is(.clipe, .q) { border-color: var(--tracejado); }
+:root[data-tema="caio-telles"] :is(.clipe, .q).entregue { background: var(--feito); }
+:root[data-tema="caio-telles"] :is(.clipe, .q).aprovar { background: var(--ouro); }
+:root[data-tema="caio-telles"] :is(.clipe, .q).producao { background: var(--listrado); }
+:root[data-tema="caio-telles"] .regua .clipes span { color: var(--suave); }
+:root[data-tema="caio-telles"] .barra { background: var(--trilho); }
+:root[data-tema="caio-telles"] .barra i { background: var(--realce); }
+:root[data-tema="caio-telles"] :is(.total strong, .dia strong, .filtros button[aria-pressed="true"]) { color: var(--realce); }
+:root[data-tema="caio-telles"] :is(.total strong, .dia strong) { font-family: var(--serif); letter-spacing: -.02em; }
+
+:root[data-tema="caio-telles"] .espera { background: var(--vinho); color: var(--creme); }
+:root[data-tema="caio-telles"] .espera .botao:not(.contorno) { background: var(--ouro); border-color: var(--ouro); color: #2e0b11; }
+
+:root[data-tema="caio-telles"] .vazio { border-color: var(--tracejado); }
+:root[data-tema="caio-telles"] .rodape { border-top-color: var(--linha); }
+:root[data-tema="caio-telles"][data-modo="claro"] .rodape { border-top-color: var(--vinho); }
+:root[data-tema="caio-telles"] .rodape .frase { color: var(--realce); max-width: 20ch; }
+:root[data-tema="caio-telles"] .rodape .botao { background: var(--ouro); border-color: var(--ouro); color: #2e0b11; }
+:root[data-tema="caio-telles"][data-modo="claro"] .rodape .botao { background: var(--vinho); border-color: var(--vinho); color: #fff; }
+
+/* pastas e evolução */
+:root[data-tema="caio-telles"] .pasta[aria-pressed="true"] { border-color: var(--ouro); box-shadow: inset 0 -3px 0 var(--ouro); }
+:root[data-tema="caio-telles"] .pasta[aria-pressed="true"] .pasta-icone { background: var(--ouro); }
+:root[data-tema="caio-telles"][data-modo="claro"] .pasta[aria-pressed="true"] { border-color: var(--vinho); box-shadow: inset 0 -3px 0 var(--vinho); }
+:root[data-tema="caio-telles"][data-modo="claro"] .pasta[aria-pressed="true"] .pasta-icone { background: var(--vinho); }
+:root[data-tema="caio-telles"] .indice .numero { font-family: var(--serif); letter-spacing: -.02em; }
+:root[data-tema="caio-telles"] .indice .variacao { color: var(--realce); }
+
+/* troca de claro e escuro: um círculo meio cheio, discreto, ao lado do Sair */
+:root[data-tema="caio-telles"] .modo { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--rosado); opacity: .6; cursor: pointer; }
+:root[data-tema="caio-telles"] .modo:hover, :root[data-tema="caio-telles"] .modo:focus-visible { opacity: 1; }
+:root[data-tema="caio-telles"] .modo span { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, transparent 50%, currentColor 50%); }
+
+@media (max-width: 720px) {
+  :root[data-tema="caio-telles"] .topo .sobre { font-size: .66rem; }
+}

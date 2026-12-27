@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/portal/marca.svg" type="image/svg+xml">
+<title>Plano de conteúdo Caio Telles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#14100f);--ink:light-dark(#1b1514,#f3ece8);--mute:light-dark(#6b5f5c,#b5a8a3);
+ --wine:#5e1622;--wine2:light-dark(#f6eeee,#241a19);--gold:light-dark(#9a6f1e,#d9ad5c);--line:light-dark(#e6dcda,#382c2a);
+ --card:light-dark(#ffffff,#1d1716);
+ --serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.lead{color:var(--mute);max-width:64ch;font-size:17px;margin-bottom:24px}
+.alt{background:var(--wine2)}
+.wine{background:var(--wine);color:#f8efe9}
+.wine .lead{color:#e2c9c4}
+.small{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.wine .card{background:#ffffff10;border-color:#ffffff22;color:#f8efe9}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.sign{font-family:var(--serif);font-style:italic;color:#d9ad5c;font-size:20px;margin-bottom:10px}
+
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.slide{flex:0 0 min(80%,330px);scroll-snap-align:start;aspect-ratio:4/5;border-radius:12px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;background:#fff;color:#0f1419;box-shadow:0 10px 30px #0004}
+.who{display:flex;align-items:center;gap:10px}
+.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.who b{display:flex;align-items:center;gap:4px;font-size:15px}
+.who span{font-size:14px;color:#536471}
+.ver{width:17px;height:17px}
+.tweet{font-size:18px;line-height:1.42;margin:0}
+.verse{border-left:3px solid #c9a24a;padding-left:12px;font-size:15px;font-style:italic;color:#536471;margin:0}
+.pg{position:absolute;bottom:14px;right:18px;font-size:13px;color:#8b98a5}
+.ctrl{display:flex;gap:8px;margin-top:12px}
+button{font:600 15px var(--sans);min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #d9ad5c;outline-offset:2px}
+
+.mix{display:flex;height:50px;border-radius:10px;overflow:hidden;margin:6px 0 18px}
+.mix div{display:flex;align-items:center;padding-left:12px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.pct{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.steps div{padding:14px 12px;border-top:4px solid var(--gold);background:var(--card)}
+.steps div:nth-child(even){background:var(--wine2)}
+.steps b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:2px}
+.steps p{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.split{display:grid;grid-template-rows:1fr 1fr;aspect-ratio:9/16;max-width:240px;border-radius:18px;overflow:hidden;border:6px solid #111;background:#111;margin:0 auto}
+.split div{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:14px;font-weight:600;color:#fff}
+.split .top{background:linear-gradient(#3a3f4a,#22252c)}
+.split .bot{background:linear-gradient(#5e1622,#2e0b11);flex-direction:column;gap:8px}
+.split .bot img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #d9ad5c}
+.cap{background:#fff;color:#111;padding:4px 8px;border-radius:6px;font-size:13px}
+ol.flow{margin:0;padding-left:20px}ol.flow li{margin-bottom:10px}
+
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:#ffffff10;border:1px solid #ffffff26;border-radius:12px;padding:14px 12px}
+.day h3{font-size:18px;color:#fff;margin-bottom:8px}
+.day p{font-size:14px;margin:0 0 8px;line-height:1.4}
+.day p b{display:block;font-size:13px;color:#d9ad5c}
+@media(max-width:960px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.week{grid-template-columns:minmax(0,1fr)}}
+
+.q{display:grid;gap:14px}
+.q .card h3{font-family:var(--sans);font-size:17px;font-weight:700}
+.q .card p{margin:0;color:var(--mute);font-size:15px}
+.prop{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--wine2);font-size:15px;color:var(--ink)}
+.prop b{display:block;font-size:13px;color:var(--gold);margin-bottom:2px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--wine2);color:var(--ink)}
+.slot{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #ffffff26}
+.slot b{color:#d9ad5c}
+@media(max-width:520px){.slot{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band wine">
+ <div class="wrap two">
+  <div>
+   <p class="sign">Plano de conteúdo · @caioftelles</p>
+   <h1>Todo dia, uma lição de liderança e negócios que termina em Cristo</h1>
+   <p class="lead" style="margin-top:18px">Caio, aqui está o resumo do caminho que a gente quer seguir no seu Instagram. A ideia é você ver a direção e alinhar com a gente os pontos do final.</p>
+  </div>
+  <div>
+   <div class="deck" id="deck" tabindex="0" aria-label="Exemplo de carrossel estilo Twitter"></div>
+   <div class="ctrl"><button id="prev" aria-label="Slide anterior">Anterior</button><button id="next" aria-label="Próximo slide">Próximo</button></div>
+   <p class="small" style="color:#e2c9c4;margin-top:8px">Exemplo do carrossel no estilo post de Twitter. Arraste para o lado.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Seu posicionamento: o empresário que lidera com a Bíblia aberta</h2>
+  <p class="lead">Nem pastor falando de negócio, nem coach usando versículo. Um CEO cristão que mostra como a fé governa as decisões da empresa, da casa e da própria agenda.</p>
+  <div class="grid">
+   <div class="card"><h3>Para quem</h3><p>Cristãos que lideram alguma coisa: empresa, equipe, ministério ou família. Do jovem da igreja que quer prosperar ao empresário que quer crescer sem perder a fé.</p></div>
+   <div class="card"><h3>O que entregamos</h3><p>Princípios bíblicos aplicados a decisões reais, com a sua experiência na TWS e no ministério.</p></div>
+   <div class="card"><h3>Tom de voz</h3><p>Firme, direto e acolhedor. Fala de mentor, frases curtas. Sem promessa de riqueza rápida.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Quatro temas, e todos terminam na Palavra</h2>
+  <div class="mix" role="img" aria-label="Fé aplicada 35%, Liderança e disciplina 30%, Negócios com princípios 25%, Bastidores e ministério 10%">
+   <div style="width:35%;background:#5e1622">Fé aplicada</div><div style="width:30%;background:#8c3341">Liderança</div><div style="width:25%;background:#9a6f1e">Negócios</div><div style="width:10%;background:#6b5f5c">Bast.</div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="pct">35%</div><h3>Fé aplicada</h3><p>O versículo traduzido para a segunda-feira: ansiedade, propósito, chamado, esperar em Deus.</p></div>
+   <div class="card"><div class="pct">30%</div><h3>Liderança e disciplina</h3><p>Liderar a si mesmo primeiro: rotina, palavra cumprida, família. Depois liderar pessoas.</p></div>
+   <div class="card"><div class="pct">25%</div><h3>Negócios com princípios</h3><p>Sócio, dívida, preço, equipe, vender com honestidade, dízimo e lucro.</p></div>
+   <div class="card"><div class="pct">10%</div><h3>Bastidores e ministério</h3><p>Pregações, congressos, cultos e família.</p></div>
+  </div>
+  <h3 style="margin-top:32px">Como todo conteúdo é montado</h3>
+  <div class="steps">
+   <div><b>Gancho</b><p>Uma frase que para o dedo.</p></div>
+   <div><b>Situação</b><p>Algo que você viveu ou viu.</p></div>
+   <div><b>Princípio</b><p>A lição prática.</p></div>
+   <div><b>Palavra</b><p>O versículo que sustenta.</p></div>
+   <div><b>Chamado</b><p>Salvar, enviar, comentar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>React com o assunto do momento, duas vezes por dia</h2>
+   <p class="lead">Em cima, um vídeo que viralizou com uma afirmação errada ou exagerada sobre fé, dinheiro, trabalho ou família. Embaixo, você corrigindo com a Bíblia. Não tem tema fixo: o que manda é o que está em alta.</p>
+   <ol class="flow">
+    <li><b>O trecho</b> roda até a pessoa terminar a afirmação, com a frase fixa na tela.</li>
+    <li><b>Sua resposta em uma frase</b>, logo de cara.</li>
+    <li><b>"Antes de eu comentar, me segue aqui."</b></li>
+    <li><b>A resposta em partes</b>, com os versículos e, quando der, uma experiência sua.</li>
+    <li><b>Um ponto de equilíbrio</b>, para não soar como ataque.</li>
+    <li><b>Uma frase final</b> fácil de lembrar, que termina em Cristo.</li>
+    <li><b>Pedido para enviar e seguir</b>, e na legenda uma pergunta para o público comentar.</li>
+   </ol>
+   <p class="small" style="margin-top:14px">Todo dia a gente manda o vídeo do dia com a frase de abertura, os versículos e a frase final. Você grava pelo celular no mesmo dia, porque assunto em alta passa rápido. Sem texto decorado. Sempre criticamos a ideia, nunca a pessoa.</p>
+  </div>
+  <div class="split" aria-label="Esquema de vídeo em tela dividida">
+   <div class="top"><span class="cap">"Deus quer todo mundo rico."</span></div>
+   <div class="bot"><img src="avatar.jpg" alt="Caio Telles"><span>Você reage e leva para a Palavra</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Os carrosséis</h2>
+  <p class="lead">O principal é o estilo post de Twitter, como o exemplo do topo: sua foto, seu nome e uma ideia por slide. Para variar o perfil, entram também:</p>
+  <div class="grid">
+   <div class="card"><h3>Editorial dourado</h3><p>O visual que você já usa hoje, com foto grande e título elegante.</p></div>
+   <div class="card"><h3>Provérbios para quem empreende</h3><p>Série numerada, um capítulo de Provérbios aplicado aos negócios.</p></div>
+   <div class="card"><h3>Pergunte ao Caio</h3><p>Uma pergunta da caixinha dos stories respondida em carrossel.</p></div>
+   <div class="card"><h3>Antes e depois</h3><p>"O que eu pensava aos 25 x o que penso hoje" sobre dinheiro, família e trabalho.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="roteiros">
+ <div class="wrap">
+  <h2>Ideias de temas para os Reels de roteiro</h2>
+  <p class="lead">São temas, não roteiros fechados. Você desenvolve cada um com uma história real e sempre fecha na Palavra. O centro é Cristo, não a dica de sucesso.</p>
+  <div class="grid" style="margin-top:10px"><div class="card"><h3>Fé no trabalho</h3><ul class="clean" style="margin:0"><li>"Seu trabalho também é adoração"<span class="small" style="display:block">Colossenses 3:23</span></li><li>"Deus não te chamou só no domingo"<span class="small" style="display:block">1 Coríntios 10:31</span></li><li>"A oração que eu faço antes de uma decisão difícil"<span class="small" style="display:block">Provérbios 3:5-6</span></li><li>"Eu orei, trabalhei e não deu certo. E agora?"<span class="small" style="display:block">Romanos 8:28</span></li></ul></div><div class="card"><h3>Dinheiro e coração</h3><ul class="clean" style="margin:0"><li>"Prosperidade não é prova de que Deus te aprova"<span class="small" style="display:block">1 Timóteo 6:9-10</span></li><li>"Crente pode ficar rico? O que a Bíblia diz"<span class="small" style="display:block">Deuteronômio 8:17-18</span></li><li>"Por que eu devolvo o dízimo da empresa"<span class="small" style="display:block">Provérbios 3:9</span></li><li>"Contentamento num mundo que nunca acha suficiente"<span class="small" style="display:block">Filipenses 4:11-12</span></li></ul></div><div class="card"><h3>Caráter e integridade</h3><ul class="clean" style="margin:0"><li>"O contrato que eu perdi por não mentir"<span class="small" style="display:block">Provérbios 22:1</span></li><li>"Ninguém vê, mas Deus vê"<span class="small" style="display:block">Provérbios 11:3</span></li><li>"A ansiedade de quem acha que tudo depende de si"<span class="small" style="display:block">Filipenses 4:6-7</span></li><li>"Descanso também é obediência"<span class="small" style="display:block">Marcos 6:31</span></li></ul></div><div class="card"><h3>Liderar como Jesus</h3><ul class="clean" style="margin:0"><li>"O maior é o que serve"<span class="small" style="display:block">Marcos 10:43-44</span></li><li>"Jesus lavou os pés de quem ia traí-lo"<span class="small" style="display:block">João 13:14</span></li><li>"Se a sua família não te segue, a empresa também não vai"<span class="small" style="display:block">1 Timóteo 3:5</span></li><li>"Corrigir sem humilhar"<span class="small" style="display:block">Gálatas 6:1</span></li></ul></div><div class="card"><h3>Personagens da Bíblia</h3><ul class="clean" style="margin:0"><li>"José: fiel no Egito antes de governar o Egito"<span class="small" style="display:block">Gênesis 39:2-3</span></li><li>"Daniel: excelência sem negociar a fé"<span class="small" style="display:block">Daniel 6:3</span></li><li>"Neemias: orou antes de fazer o plano"<span class="small" style="display:block">Neemias 2:4-5</span></li><li>"Davi: o líder que caiu e se arrependeu"<span class="small" style="display:block">Salmo 51</span></li></ul></div><div class="card"><h3>Perguntas que o público faz</h3><ul class="clean" style="margin:0"><li>"Dá pra ser empresário e cristão sem se corromper?"</li><li>"Como conciliar empresa, igreja e família?"</li><li>"Vale a pena largar o emprego pra empreender?"</li><li>"O que a Bíblia diz sobre ter sócio?"<span class="small" style="display:block">2 Coríntios 6:14</span></li></ul></div></div>
+  <div class="grid" style="margin-top:22px">
+   <div class="card"><h3>A história é real, o centro é Cristo</h3><p style="margin:0">Começa numa experiência vivida no trabalho ou em casa e termina no que Deus ensinou ali. Sem fórmula de sucesso.</p></div>
+   <div class="card"><h3>Fecha na Palavra</h3><p style="margin:0">Todo vídeo termina num versículo, e não numa dica de produtividade. É o que separa o perfil de um perfil de coach.</p></div>
+   <div class="card"><h3>Feito para ser enviado</h3><p style="margin:0">Termina pedindo para mandar o vídeo para alguém específico: "manda pra quem está com medo de decidir".</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>O que o Instagram está premiando</h2>
+  <p class="lead">O plano foi montado em cima disso.</p>
+  <div class="grid">
+   <div class="card"><h3>Assistir, curtir e enviar</h3><p style="margin:0">Segundo o próprio chefe do Instagram, os sinais que mais pesam nos Reels são tempo assistido, curtidas e envios. Todo conteúdo é feito para ser visto até o fim e mandado para alguém.</p></div>
+   <div class="card"><h3>3 primeiros segundos</h3><p style="margin:0">O Instagram mede quem sai nos primeiros 3 segundos. Por isso todo vídeo abre com o ponto mais forte e o gancho escrito na tela.</p></div>
+   <div class="card"><h3>Conteúdo original</h3><p style="margin:0">Conteúdo que só reaproveita material de outros perde alcance, e a regra ficou mais rígida em 2026. No react, a sua opinião é o centro.</p></div>
+   <div class="card"><h3>Reels para crescer</h3><p style="margin:0">Em perfis do seu tamanho, Reels alcançam mais gente nova. Carrosséis são os mais salvos. Por isso o plano é pesado em Reels.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band wine">
+ <div class="wrap">
+  <h2>O ritmo: 2 reacts todo dia, e mais</h2>
+  <p class="lead">Todo dia, garantido, dois reacts de assuntos em alta: um no feed e um Reel de teste. O Reel de teste aparece primeiro só para quem ainda não segue você, então alcança gente nova sem encher o feed. Por cima disso, 3 Reels de roteiro e 3 carrosséis por semana.</p>
+  <div class="grid" style="margin-bottom:22px"><div class="card"><h3 style="font-size:32px;margin:0">14</h3><p style="margin:0">reacts por semana</p></div><div class="card"><h3 style="font-size:32px;margin:0">3</h3><p style="margin:0">Reels de roteiro por semana</p></div><div class="card"><h3 style="font-size:32px;margin:0">3</h3><p style="margin:0">carrosséis por semana</p></div></div>
+  <div class="week" id="week"></div>
+  <h3 style="margin-top:28px;color:#fff">Horários para começar (Brasília)</h3>
+  <div id="slots"></div>
+  <p class="small" style="color:#e2c9c4;margin-top:10px">Ponto de partida tirado das pesquisas de mercado. Vamos testar por 4 semanas e ajustar pelos horários em que os seus seguidores estão mais ativos.</p>
+  <div class="grid" style="margin-top:24px">
+   <div class="card"><h3>Reels de roteiro</h3><p style="margin:0">Você falando direto para a câmera, com roteiro curto: "3 erros que...", sua rotina, uma pergunta de seguidor respondida, um corte de pregação.</p></div>
+   <div class="card"><h3>Stories todo dia</h3><p style="margin:0">Versículo pela manhã, bastidores durante o dia e a caixinha "Pergunte ao Caio" uma vez por semana.</p></div>
+   <div class="card"><h3>Meta dos primeiros 90 dias</h3><p style="margin:0">Aquecer o perfil e multiplicar o alcance. A gente revisa os números junto com você no fim de cada mês.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A sua parte</h2>
+  <div class="grid">
+   <div class="card"><h3>Reacts todo dia</h3><p style="margin:0">Gravar pelo celular, no mesmo dia, as reações dos assuntos que a gente mandar.</p></div>
+   <div class="card"><h3>Gravação semanal</h3><p style="margin:0">Uma sessão curta por semana para os 3 Reels de roteiro.</p></div>
+   <div class="card"><h3>Stories</h3><p style="margin:0">Gravar os stories do dia a dia, como já combinamos.</p></div>
+   <div class="card"><h3>Histórias reais</h3><p style="margin:0">Mandar áudios com casos que você viveu na empresa, na família e no ministério. Eles viram roteiro.</p></div>
+   <div class="card"><h3>Aprovação</h3><p style="margin:0">Aprovar os conteúdos no fluxo que já alinhamos.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Para alinhar com você</h2>
+  <p class="lead">Pode responder direto no WhatsApp.</p>
+  <div class="q">
+   <div class="card"><h3>1. Posso trocar os 3 posts fixados e a bio?</h3><p>Os fixados hoje não apresentam você. A proposta é fixar um carrossel "Quem é Caio Telles", o Reel do culto que teve 11,8 mil visualizações e um carrossel manifesto sobre fé e sucesso.</p>
+    <div class="prop"><b>Bio proposta</b>Cristão | Esposo | Pai<br>CEO @twsconsulting<br>Fé aplicada à liderança e aos negócios, todo dia.<br>Fé como fundamento. Propósito como direção.</div></div>
+   <div class="card"><h3>2. Algum tema que você não quer tocar?</h3><p>Por exemplo: política, polêmicas da igreja, valores ou nomes de clientes.</p></div>
+   <div class="card"><h3>3. Podemos citar a TWS e contar casos de clientes, sem nomes?</h3><p>Os casos reais são o que deixa o conteúdo forte.</p></div>
+   <div class="card"><h3>4. Esposa e filhos podem aparecer?</h3><p>Liderança em casa é um dos temas. Pode ser só em alguns conteúdos.</p></div>
+   <div class="card"><h3>5. Assinatura no fim dos carrosséis</h3><p>Uma frase fixa no último slide de todo carrossel, que vira sua marca registrada. A sugestão é usar a frase da sua própria bio.</p>
+    <div class="prop"><b>Sugestão</b>Fé como fundamento. Propósito como direção.</div></div>
+   <div class="card"><h3>6. Qual versão da Bíblia você prefere citar?</h3><p>ARA, NVI, ACF ou outra.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>Plano de conteúdo de @caioftelles · dezembro de 2026</footer>
+
+<script>
+{
+const badge='<svg class="ver" viewBox="0 0 24 24" aria-label="Verificado"><path fill="#1d9bf0" d="M22.5 12.5c0-1.58-.88-2.95-2.15-3.6.15-.44.23-.91.23-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/><path fill="#fff" d="M10.54 16.2l-3.75-3.74 1.41-1.42 2.34 2.33 5.25-5.25 1.41 1.42z"/></svg>';
+const who=`<div class="who"><img src="avatar.jpg" alt=""><div><b>Caio Telles ${badge}</b><span>@caioftelles</span></div></div>`;
+const ex=[
+ '<p class="tweet">Ninguém te conta isso quando você vira líder:<br><br><strong>a primeira pessoa que você precisa liderar é você mesmo.</strong></p>',
+ '<p class="tweet">Eu já quis cobrar pontualidade da equipe chegando atrasado.<br><br>Já quis pedir excelência entregando o mínimo.</p>',
+ '<p class="tweet">Não funcionou.<br><br>Equipe não segue discurso. <strong>Equipe segue exemplo.</strong></p>',
+ '<p class="tweet">3 coisas que mudaram minha liderança:<br><br>1. Cumprir o que eu prometo, até o pequeno.<br>2. Acordar antes do dia começar a me cobrar.<br>3. Orar antes de decidir, não depois de errar.</p>',
+ '<p class="tweet">Jesus lavou os pés dos discípulos antes de pedir qualquer coisa a eles.</p><p class="verse">"Pois eu lhes dei o exemplo, para que vocês façam como lhes fiz." João 13:15</p>',
+ '<p class="tweet">Antes de cobrar a sua equipe, a sua casa ou a sua igreja, pergunte:<br><br><strong>eu seguiria o líder que eu sou hoje?</strong></p><p class="tweet" style="font-size:15px;color:#536471">Fé como fundamento.<br>Propósito como direção.</p>'
+];
+const D=document.getElementById('deck');
+D.innerHTML=ex.map((t,i)=>`<article class="slide">${who}<div>${t}</div><span class="pg">${i+1}/${ex.length}</span></article>`).join('');
+const go=d=>D.scrollBy({left:d*(D.querySelector('.slide').offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+D.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+const week=[
+ ['Segunda','Reel de roteiro'],['Terça','Carrossel estilo Twitter'],['Quarta','Reel de roteiro'],['Quinta','Carrossel de negócios'],['Sexta','Reel de roteiro'],['Sábado',''],['Domingo','Carrossel editorial']
+];
+document.getElementById('week').innerHTML=week.map(([d,x])=>`<div class="day"><h3>${d}</h3><p><b>2 reacts</b>Assunto em alta do dia</p><p style="margin:0"><b>Extra</b>${x||'Só os 2 reacts'}</p></div>`).join('');
+const slots=[['React no feed','18h a 21h'],['React de teste','11h a 13h'],['Reel de roteiro','12h a 13h'],['Carrossel','9h a 11h, e 19h a 21h no domingo']];
+document.getElementById('slots').innerHTML=slots.map(([a,b])=>`<div class="slot"><div><b>${a}</b></div><div style="color:#fff;font-weight:600">${b}</div></div>`).join('');
+}
+</script>
+</body>
+</html>

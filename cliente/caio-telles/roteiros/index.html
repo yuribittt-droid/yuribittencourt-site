@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiros Caio Telles</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/portal/marca.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#14100f);--ink:light-dark(#1b1514,#f3ece8);--mute:light-dark(#6b5f5c,#b5a8a3);
+ --wine:#5e1622;--wine2:light-dark(#f6eeee,#241a19);--gold:light-dark(#9a6f1e,#d9ad5c);--line:light-dark(#e6dcda,#382c2a);
+ --card:light-dark(#ffffff,#1d1716);
+ --serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.wine{background:var(--wine);color:#f8efe9}
+.alt{background:var(--wine2)}
+.sign{font-family:var(--serif);font-style:italic;color:#d9ad5c;font-size:20px;margin-bottom:10px}
+.lead{color:#e2c9c4;max-width:60ch;font-size:17px;margin:16px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.hero img{width:clamp(150px,22vw,240px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #d9ad5c;box-shadow:0 0 0 10px #ffffff10,0 20px 50px #0006}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{order:-1;width:140px}}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.how div{background:#ffffff12;border:1px solid #ffffff26;border-radius:12px;padding:14px}
+.how b{display:block;color:#d9ad5c;font-size:14px;margin-bottom:2px}
+.how span{font-size:14px;color:#f1e1dc}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--wine2)}
+nav.scroll a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.list{background:var(--wine2);padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.cards{max-width:860px;margin:0 auto;display:grid;gap:clamp(18px,3vw,28px)}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px #5e162214}
+.rh{display:flex;align-items:center;gap:16px;padding:18px clamp(18px,3vw,28px);background:var(--wine);color:#f8efe9}
+.num{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 24px var(--serif);color:#1b1514;background:#d9ad5c}
+.rh h2{font-size:clamp(21px,2.8vw,28px);color:#fff}
+.meta{font-size:13px;color:#e2c9c4;margin:4px 0 0}
+.rb{padding:clamp(18px,3vw,30px) clamp(18px,3vw,28px) 8px}
+.part{margin-bottom:22px}
+.part b{display:inline-block;font-size:12px;font-weight:700;color:var(--wine);background:var(--wine2);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+:root[data-theme=dark] .part b{color:#d9ad5c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .part b{color:#d9ad5c}}
+.part.g p{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);font-weight:700;line-height:1.3;border-left:3px solid var(--gold);padding-left:16px}
+.part p{font-size:17px}
+.part.c p{background:var(--wine2);border-radius:12px;padding:14px 16px;font-style:italic}
+.rf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px clamp(18px,3vw,28px);border-top:1px solid var(--line)}
+.rf span{font-size:13px;color:var(--mute)}
+.go{font:600 16px var(--sans);min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--wine);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.go:hover{background:#7a1e2d}
+.go:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d9ad5c;outline-offset:2px}
+.go svg{width:18px;height:18px}
+footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+
+/* teleprompter */
+#tp{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;--tbg:#000;--tink:#fff;--tmut:#ffffff70;background:var(--tbg);color:var(--tink)}
+#tp.on{display:flex}
+#tp[data-s=claro]{--tbg:#fff;--tink:#111;--tmut:#0007}
+#tp[data-s=vinho]{--tbg:#3d0d16;--tink:#fbf2ea;--tmut:#f3d9a880}
+#tp[data-s=amarelo]{--tbg:#000;--tink:#ffe14d;--tmut:#ffe14d80}
+.stage{position:relative;flex:1;overflow:hidden;cursor:pointer;touch-action:none}
+.txt{position:absolute;left:0;right:0;top:0;margin:0 auto;padding:0 6vw;max-width:var(--w,900px);will-change:transform}
+.txt.m{transform-origin:center}
+.txt p{font-family:var(--sans);font-weight:600;line-height:1.35;margin:0 0 .8em;font-size:var(--fs,48px)}
+.txt h4{font:700 15px var(--sans);color:var(--tmut);margin:0 0 .5em;letter-spacing:0}
+.txt.nolab h4{display:none}
+.txt .end{font-size:calc(var(--fs,48px)*.6);color:var(--tmut);text-align:center;padding-bottom:70vh}
+.guide{position:absolute;left:0;right:0;top:33%;height:0;border-top:2px dashed var(--tmut);pointer-events:none}
+.guide::before,.guide::after{content:"";position:absolute;top:-9px;border:8px solid transparent}
+.guide::before{left:8px;border-left-color:#d9ad5c}
+.guide::after{right:8px;border-right-color:#d9ad5c}
+.fade{position:absolute;left:0;right:0;height:12%;pointer-events:none}
+.fade.t{top:0;background:linear-gradient(var(--tbg),transparent)}
+.fade.b{bottom:0;background:linear-gradient(transparent,var(--tbg))}
+.count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:800 30vmin var(--serif);color:#d9ad5c;background:#0008}
+.count.on{display:flex}
+.bar{background:#120c0b;color:#f3ece8;padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border-top:1px solid #ffffff1f;transition:opacity .3s}
+#tp.play.idle .bar{opacity:0}
+.bar button{font:600 15px var(--sans);min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;cursor:pointer}
+.bar button.pri{background:#d9ad5c;color:#1b1514;border-color:#d9ad5c;min-width:110px}
+.bar button[aria-pressed=true]{background:#ffffff33;border-color:#d9ad5c}
+.bar label{display:flex;align-items:center;gap:8px;font-size:13px;color:#cdbfba}
+.bar input[type=range]{width:110px;accent-color:#d9ad5c;height:44px}
+.bar output{font-size:14px;color:#fff;min-width:2.2em}
+.bar select{font:16px var(--sans);min-height:44px;border-radius:10px;background:#2a2120;color:#fff;border:1px solid #ffffff33;padding:0 10px}
+.bar .t{font-size:14px;font-weight:600;color:#d9ad5c;margin-right:auto;max-width:40ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .grp{display:flex;gap:6px;align-items:center}
+@media(max-width:700px){.bar .t{flex-basis:100%}.bar input[type=range]{width:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band wine">
+ <div class="wrap hero">
+  <div>
+   <p class="sign">Roteiros · @caioftelles</p>
+   <h1>Cinco roteiros prontos para gravar</h1>
+   <p class="lead">Caio, cada roteiro tem o gancho, o desenvolvimento e o chamado final. Escolha um, toque em "Abrir no teleprompter" e grave direto do celular ou do computador.</p>
+  </div>
+  <img src="caio.jpg" alt="Caio Telles">
+ </div>
+ <div class="wrap how">
+  <div><b>1. Escolha o estilo</b><span>Fundo escuro, claro, vinho ou amarelo. Espelhado para vidro de teleprompter.</span></div>
+  <div><b>2. Ajuste</b><span>Velocidade e tamanho do texto mudam na hora, até com o texto rolando.</span></div>
+  <div><b>3. Grave</b><span>Toque no texto para pausar. Leia sempre na linha dourada.</span></div>
+ </div>
+</header>
+
+<nav class="scroll" id="nav" aria-label="Roteiros"></nav>
+<main class="list"><div class="cards" id="list"></div></main>
+
+<footer>Roteiros de @caioftelles · dezembro de 2026. As configurações do teleprompter ficam salvas neste aparelho.</footer>
+
+<div id="tp" role="dialog" aria-modal="true" aria-label="Teleprompter" data-s="escuro">
+ <div class="stage" id="stage">
+  <div class="txt" id="txt"></div>
+  <div class="fade t"></div><div class="fade b"></div>
+  <div class="guide" id="guide"></div>
+  <div class="count" id="count" aria-live="assertive"></div>
+ </div>
+ <div class="bar">
+  <span class="t" id="tpt"></span>
+  <div class="grp">
+   <button id="back" aria-label="Voltar ao início">⟲</button>
+   <button id="play" class="pri">Começar</button>
+  </div>
+  <label>Velocidade <input type="range" id="spd" min="1" max="10" step="1" value="4"><output id="spdo">4</output></label>
+  <label>Texto <input type="range" id="fs" min="24" max="110" step="2" value="48"><output id="fso">48</output></label>
+  <label>Estilo <select id="sty"><option value="escuro">Escuro</option><option value="claro">Claro</option><option value="vinho">Vinho</option><option value="amarelo">Amarelo</option></select></label>
+  <div class="grp">
+   <button id="mir" aria-pressed="false">Espelhar</button>
+   <button id="lab" aria-pressed="true">Títulos</button>
+   <button id="cd" aria-pressed="true">Contagem</button>
+   <button id="full">Tela cheia</button>
+   <button id="close" aria-label="Fechar teleprompter">Fechar</button>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const R=[
+ {t:'Liderança começa em casa',
+  g:'Você pode liderar uma empresa inteira e ainda deixar de liderar o que mais importa.',
+  d:['A rotina de quem empreende é cheia de decisões, reuniões e responsabilidades. Mas, no meio de tanta coisa, a família também precisa da nossa presença.','Estar em casa não significa estar disponível. Às vezes, o corpo está ali, mas a cabeça continua no trabalho.','Tenho aprendido que cuidar da família também é uma forma de liderar: ouvir com atenção, participar da rotina e guardar tempo para quem caminha com você.'],
+  c:'Se você também está tentando crescer sem perder de vista o que importa, acompanha meu perfil. Vou compartilhar mais aprendizados sobre fé, liderança e família.'},
+ {t:'Fé nas decisões difíceis',
+  g:'Tem decisão que dá medo até quando você já pensou em todos os cenários.',
+  d:['Empreender envolve escolher caminhos sem ter garantia de que tudo vai dar certo. A fé não elimina a responsabilidade de analisar, planejar e pedir conselho.','Ela me ajuda a seguir com coragem depois de fazer o que está ao meu alcance, lembrando que meu valor não depende de controlar cada resultado.','Nem toda resposta vem na hora. Às vezes, o próximo passo é agir com sabedoria e continuar confiando.'],
+  c:'Se esse tema conversa com o momento que você está vivendo, fica por aqui. Quero dividir mais reflexões sobre fé e decisões na vida e nos negócios.'},
+ {t:'O que sustenta o crescimento',
+  g:'Crescer rápido pode impressionar. Crescer com fundamento é o que permite continuar.',
+  d:['Nos negócios, é fácil olhar só para números, metas e resultados. Eles são importantes, mas também precisamos observar como estamos chegando lá.','Que tipo de ambiente estamos construindo? Como tratamos as pessoas? O que estamos sacrificando pelo próximo resultado?','Pra mim, a fé ajuda a manter essas perguntas presentes. Ela orienta minhas escolhas e me lembra que sucesso também tem a ver com caráter, serviço e propósito.'],
+  c:'Acompanha meu perfil pra conversar sobre liderança, negócios e os princípios que ajudam a construir algo duradouro.'},
+ {t:'Quando o trabalho ocupa tudo',
+  g:'Se todo momento livre vira mais uma hora de trabalho, talvez seja hora de rever o ritmo.',
+  d:['Eu sei como é estar envolvido com um projeto e querer resolver tudo. Só que, quando o trabalho ocupa todos os espaços, a gente começa a deixar de perceber quem está ao nosso lado e até como nós mesmos estamos.','Descansar não apaga a ambição. Pode ajudar a voltar com mais clareza, paciência e disposição.','Tenho tentado olhar para a agenda com mais intenção e separar tempo para a família, para a fé e para recuperar as forças.'],
+  c:'Se você também está buscando um ritmo mais saudável sem abandonar seus objetivos, acompanha meu perfil. Vou falar mais sobre isso por aqui.'},
+ {t:'Liderar é servir',
+  g:'Uma equipe percebe quando o líder só cobra e quando ele também está disposto a servir.',
+  d:['Liderar envolve dar direção, tomar decisões e acompanhar resultados. Mas também envolve escutar, reconhecer o esforço das pessoas e ajudar o time a crescer.','A fé me lembra que influência não é só ter autoridade. É usar essa posição para contribuir com a vida de quem está perto.','Isso não elimina as cobranças; muda a maneira como elas são feitas e o tipo de exemplo que deixamos.'],
+  c:'Se você acredita que liderança também se constrói pelo exemplo, acompanha meu perfil. Vou compartilhar mais ideias sobre fé aplicada à liderança e aos negócios.'}
+];
+const $=i=>document.getElementById(i);
+const words=r=>[r.g,...r.d,r.c].join(' ').split(/\s+/).length;
+const secs=r=>Math.round(words(r)/150*60);
+const playIco='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+$('nav').innerHTML=R.map((r,i)=>`<a href="#roteiro-${i+1}">${i+1}. ${r.t}</a>`).join('');
+$('list').innerHTML=R.map((r,i)=>`<article class="rc" id="roteiro-${i+1}">
+ <div class="rh"><div class="num">${i+1}</div><div><h2>${r.t}</h2><p class="meta">Reel de roteiro · cerca de ${secs(r)} segundos</p></div></div>
+ <div class="rb"><div class="part g"><b>Gancho</b><p>${r.g}</p></div>
+ <div class="part"><b>Desenvolvimento</b>${r.d.map(p=>`<p>${p}</p>`).join('')}</div>
+ <div class="part c"><b>Chamado</b><p>${r.c}</p></div></div>
+ <div class="rf"><span>${words(r)} palavras</span><button class="go" data-i="${i}">${playIco}Abrir no teleprompter</button></div>
+</article>`).join('');
+
+let S={spd:4,fs:48,sty:'escuro',mir:false,lab:true,cd:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tp-caio')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-caio',JSON.stringify(S))}catch(e){}};
+
+const tp=$('tp'),txt=$('txt'),stage=$('stage');
+let pos=0,playing=false,last=0,raf=0,cur=0,lock=null,idleT=0,counting=0;
+const pxs=()=>12+S.spd*S.spd*2.2+S.spd*6;
+const maxPos=()=>Math.max(0,txt.scrollHeight-stage.clientHeight*.33);
+const startY=()=>stage.clientHeight*.33-S.fs*.6;
+function draw(){
+ pos=Math.min(Math.max(pos,0),maxPos());
+ txt.style.transform=`translateY(${startY()-pos}px)`+(S.mir?' scaleX(-1)':'');
+}
+function apply(){
+ tp.dataset.s=S.sty;
+ txt.style.setProperty('--fs',S.fs+'px');
+ txt.classList.toggle('nolab',!S.lab);
+ $('spd').value=S.spd;$('spdo').textContent=S.spd;
+ $('fs').value=S.fs;$('fso').textContent=S.fs;
+ $('sty').value=S.sty;
+ $('mir').setAttribute('aria-pressed',S.mir);
+ $('lab').setAttribute('aria-pressed',S.lab);
+ $('cd').setAttribute('aria-pressed',S.cd);
+ draw();
+}
+function tick(t){
+ if(!playing)return;
+ const dt=last?(t-last)/1000:0;last=t;
+ pos+=pxs()*dt;draw();
+ if(pos>=maxPos()){stop();$('play').textContent='Fim';return}
+ raf=requestAnimationFrame(tick);
+}
+async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+function go(){
+ playing=true;last=0;tp.classList.add('play');$('play').textContent='Pausar';
+ wake();raf=requestAnimationFrame(tick);poke();
+}
+function stop(){
+ playing=false;cancelAnimationFrame(raf);tp.classList.remove('play','idle');
+ $('play').textContent='Continuar';
+ try{lock?.release()}catch(e){};lock=null;
+}
+function start(){
+ if(playing){stop();return}
+ if(counting)return;
+ if(pos>=maxPos())pos=0;
+ if(!S.cd||pos>0){go();return}
+ let n=3;const c=$('count');c.textContent=n;c.classList.add('on');
+ counting=setInterval(()=>{n--;if(n>0){c.textContent=n}else{clearInterval(counting);counting=0;c.classList.remove('on');go()}},800);
+}
+function poke(){tp.classList.remove('idle');clearTimeout(idleT);if(playing)idleT=setTimeout(()=>tp.classList.add('idle'),2500)}
+function open(i){
+ cur=i;const r=R[i];
+ $('tpt').textContent=`${i+1}. ${r.t}`;
+ txt.innerHTML=`<h4>Gancho</h4><p>${r.g}</p><h4>Desenvolvimento</h4>${r.d.map(p=>`<p>${p}</p>`).join('')}<h4>Chamado</h4><p>${r.c}</p><p class="end">fim</p>`;
+ tp.classList.add('on');document.body.style.overflow='hidden';
+ pos=0;$('play').textContent='Começar';apply();$('play').focus();
+}
+function close(){
+ stop();if(counting){clearInterval(counting);counting=0;$('count').classList.remove('on')}
+ tp.classList.remove('on');document.body.style.overflow='';
+ if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
+ document.querySelector(`.go[data-i="${cur}"]`)?.focus();
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('.go');if(b)open(+b.dataset.i)});
+$('play').onclick=start;
+$('back').onclick=()=>{stop();pos=0;draw();$('play').textContent='Começar'};
+$('close').onclick=close;
+$('spd').oninput=e=>{S.spd=+e.target.value;$('spdo').textContent=S.spd;save()};
+$('fs').oninput=e=>{const k=pos/Math.max(1,maxPos());S.fs=+e.target.value;apply();pos=k*maxPos();draw();save()};
+$('sty').onchange=e=>{S.sty=e.target.value;apply();save()};
+$('mir').onclick=()=>{S.mir=!S.mir;apply();save()};
+$('lab').onclick=()=>{S.lab=!S.lab;apply();save()};
+$('cd').onclick=()=>{S.cd=!S.cd;apply();save()};
+$('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():tp.requestFullscreen?.().catch(()=>{})}catch(e){}};
+
+let dragY=null,moved=false;
+stage.addEventListener('pointerdown',e=>{dragY=e.clientY;moved=false;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{poke();if(dragY===null)return;const dy=e.clientY-dragY;if(Math.abs(dy)>4)moved=true;if(moved){pos-=dy*(S.mir?1:1);dragY=e.clientY;draw()}});
+stage.addEventListener('pointerup',()=>{if(!moved)start();dragY=null});
+stage.addEventListener('wheel',e=>{e.preventDefault();pos+=e.deltaY;draw()},{passive:false});
+tp.addEventListener('pointermove',poke);
+document.addEventListener('keydown',e=>{
+ if(!tp.classList.contains('on'))return;
+ if(e.target.tagName==='SELECT'||e.target.type==='range')return;
+ if(e.key===' '){e.preventDefault();start()}
+ else if(e.key==='Escape')close();
+ else if(e.key==='ArrowUp'){e.preventDefault();S.spd=Math.min(10,S.spd+1);apply();save()}
+ else if(e.key==='ArrowDown'){e.preventDefault();S.spd=Math.max(1,S.spd-1);apply();save()}
+ else if(e.key==='+'||e.key==='='){S.fs=Math.min(110,S.fs+4);apply();save()}
+ else if(e.key==='-'){S.fs=Math.max(24,S.fs-4);apply();save()}
+ poke();
+});
+const ro=new ResizeObserver(draw);ro.observe(stage);
+}
+</script>
+</body>
+</html>

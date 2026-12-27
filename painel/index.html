@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0eb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de clientes · Yuri Bittencourt</title>
+  <link rel="icon" href="/portal/marca.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="/portal/estilo.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/portal/config.js"></script>
+  <script src="/portal/comum.js"></script>
+  <script>
+  (function () {
+    const { el, chamar, resumo, aviso, marca, STATUS } = Portal;
+    const app = document.getElementById("app");
+    const TIPOS = ["Vídeos", "Roteiros", "Carrosséis", "Stories", "Artes", "Fotos"];
+    let senha = sessionStorage.getItem("painel") || "";
+    let clientes = [];
+    let atual = null;      // cópia da ficha que está sendo editada
+    let periodo = 0;
+    let sujo = false;
+
+    const novoId = () => crypto.randomUUID();
+    const copia = (o) => JSON.parse(JSON.stringify(o));
+    const hoje = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
+    const slugDe = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+    function novoCodigo() {
+      const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sem O, 0, I, 1
+      return Array.from(crypto.getRandomValues(new Uint32Array(8)), (n) => letras[n % letras.length]).join("");
+    }
+    function nomeMes(salto) {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + salto);
+      const t = d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }).replace(" de ", " ");
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    function novoPeriodo() {
+      const anterior = atual && atual.periodos[atual.periodos.length - 1];
+      return {
+        id: novoId(),
+        nome: nomeMes(anterior ? 1 : 0),
+        combinado: anterior ? copia(anterior.combinado) : TIPOS.slice(0, 3).map((tipo) => ({ tipo, qtd: 0 })),
+        metaViews: anterior ? anterior.metaViews : 0,
+        views: 0,
+        entregas: [],
+        gravar: []
+      };
+    }
+
+    function telaEntrada(mensagem) {
+      const campo = el("input", { type: "password", autocomplete: "current-password", required: true });
+      const erro = el("p", { class: "erro", role: "alert" }, mensagem || "");
+      const botao = el("button", { class: "botao cheio", type: "submit" }, "Entrar");
+      app.replaceChildren(el("main", { class: "entrar" }, el("form", {
+        onsubmit: async (ev) => {
+          ev.preventDefault();
+          botao.disabled = true;
+          senha = campo.value;
+          await carregar();
+        }
+      }, marca(), el("p", { class: "sobre" }, "Só para o Yuri"), el("h1", {}, "Painel de ", el("em", {}, "clientes.")),
+        el("label", { class: "campo" }, "Sua senha", campo), erro, botao)));
+      campo.focus();
+    }
+
+    async function carregar() {
+      try {
+        const r = await chamar({ acao: "admin.listar", senha });
+        sessionStorage.setItem("painel", senha);
+        clientes = r.clientes;
+        desenhar();
+      } catch (e) {
+        sessionStorage.removeItem("painel");
+        telaEntrada(e.message);
+      }
+    }
+
+    function mudou() {
+      sujo = true;
+      const b = document.getElementById("salvar");
+      if (b) { b.disabled = false; b.textContent = "Salvar alterações"; }
+    }
+
+    // Evita perder o que foi digitado sem salvar: pede um segundo clique.
+    let confirmando = null;
+    function podeSair(acao) {
+      if (!sujo || confirmando === acao) { confirmando = null; sujo = false; return true; }
+      confirmando = acao;
+      aviso("Tem alteração sem salvar. Clique de novo para descartar.");
+      return false;
+    }
+
+    function abrirCliente(c) {
+      if (!podeSair("abrir:" + c.id)) return;
+      atual = copia(c);
+      periodo = Math.max(0, atual.periodos.length - 1);
+      desenhar();
+    }
+
+    function criarCliente() {
+      if (!podeSair("novo")) return;
+      atual = null;
+      atual = { id: "", slug: "", nome: "", codigo: novoCodigo(), mensagem: "", cor: "#ff4a32", logo: "", periodos: [], metricas: [] };
+      atual.periodos.push(novoPeriodo());
+      periodo = 0;
+      desenhar();
+      document.getElementById("nome").focus();
+    }
+
+    async function salvar() {
+      const b = document.getElementById("salvar");
+      b.disabled = true;
+      b.textContent = "Salvando";
+      try {
+        const r = await chamar({ acao: "admin.salvar", senha, cliente: atual });
+        const i = clientes.findIndex((c) => c.id === r.cliente.id);
+        if (i >= 0) clientes[i] = r.cliente; else clientes.push(r.cliente);
+        atual = copia(r.cliente);
+        sujo = false;
+        desenhar();
+        aviso("Salvo. O cliente já vê a versão nova.");
+      } catch (e) {
+        b.disabled = false;
+        b.textContent = "Salvar alterações";
+        aviso(e.message);
+      }
+    }
+
+    let apagarArmado = false;
+    async function apagar(botao) {
+      if (!apagarArmado) {
+        apagarArmado = true;
+        botao.textContent = "Clique de novo: apaga tudo e não volta";
+        setTimeout(() => { apagarArmado = false; botao.textContent = "Apagar cliente"; }, 5000);
+        return;
+      }
+      apagarArmado = false;
+      try {
+        await chamar({ acao: "admin.apagar", senha, id: atual.id });
+        clientes = clientes.filter((c) => c.id !== atual.id);
+        atual = null;
+        sujo = false;
+        desenhar();
+        aviso("Cliente apagado.");
+      } catch (e) {
+        aviso(e.message);
+      }
+    }
+
+    async function copiarMensagem() {
+      if (sujo || !atual.id) return aviso("Salve antes de copiar.");
+      const texto = `Oi! Sua área do cliente está pronta.\n\nLink: ${location.origin}/cliente/#${atual.slug}\nCódigo de acesso: ${atual.codigo}\n\nLá você vê o que combinamos e abre cada entrega.`;
+      try {
+        await navigator.clipboard.writeText(texto);
+        aviso("Mensagem copiada. É só colar no WhatsApp ou no direct.");
+      } catch (e) {
+        prompt("Copie a mensagem:", texto);
+      }
+    }
+
+    function verComoCliente() {
+      if (sujo || !atual.id) return aviso("Salve antes de abrir.");
+      localStorage.setItem("portal:" + atual.slug, atual.codigo);
+      open(`/cliente/#${atual.slug}`, "_blank", "noopener");
+    }
+
+    function campo(rotulo, objeto, chave, extra = {}) {
+      const { tag = "input", aoMudar, ...atributos } = extra;
+      const no = el(tag, {
+        ...atributos,
+        value: tag === "textarea" ? undefined : objeto[chave] ?? "",
+        oninput: (ev) => {
+          objeto[chave] = atributos.type === "number" ? Number(ev.target.value) || 0 : ev.target.value;
+          aoMudar?.(objeto[chave]);
+          mudou();
+        }
+      });
+      if (tag === "textarea") no.value = objeto[chave] ?? "";
+      return el("label", { class: "campo" }, rotulo, no);
+    }
+
+    function escolha(rotulo, objeto, chave, opcoes) {
+      const no = el("select", { onchange: (ev) => { objeto[chave] = ev.target.value; mudou(); } },
+        opcoes.map(([valor, texto]) => el("option", { value: valor }, texto)));
+      no.value = objeto[chave];
+      return el("label", { class: "campo" }, rotulo, no);
+    }
+
+    function blocoDados() {
+      let slugAutomatico = !atual.id;
+      const campoSlug = campo("Endereço da área", atual, "slug", { placeholder: "nome-do-cliente", autocapitalize: "none", aoMudar: () => { slugAutomatico = false; } });
+      const campoCodigo = campo("Código de acesso", atual, "codigo", { autocomplete: "off" });
+      return el("section", { class: "bloco" },
+        el("h2", {}, "Cliente"),
+        el("div", { class: "grade" },
+          campo("Nome", atual, "nome", {
+            id: "nome", placeholder: "Clínica Aurora", aoMudar: (v) => {
+              if (slugAutomatico) { atual.slug = slugDe(v); campoSlug.querySelector("input").value = atual.slug; }
+            }
+          }),
+          campoSlug,
+          campoCodigo,
+          campo("Cor da área", atual, "cor", { type: "color", class: "entrada" })),
+        campo("Recado que aparece na área dele", atual, "mensagem", { tag: "textarea", placeholder: "Aqui você acompanha tudo do nosso mês." }),
+        campo("Link do logo do cliente (opcional)", atual, "logo", { placeholder: "https://" }),
+        el("div", { class: "acoes" },
+          el("button", { class: "botao pequeno", onclick: copiarMensagem }, "Copiar mensagem de acesso"),
+          el("button", { class: "botao pequeno", onclick: verComoCliente }, "Ver como o cliente"),
+          el("button", { class: "botao pequeno", onclick: () => { atual.codigo = novoCodigo(); campoCodigo.querySelector("input").value = atual.codigo; mudou(); } }, "Gerar outro código")));
+    }
+
+    // Números do perfil: o primeiro é o ponto de partida, o cliente vê a evolução.
+    function blocoMetricas() {
+      atual.metricas = atual.metricas || [];
+      const lista = atual.metricas;
+      const redesenhar = () => { mudou(); desenhar(); };
+      return el("section", { class: "bloco" },
+        el("h2", {}, "Números do perfil"),
+        el("p", { class: "dica" }, "O primeiro é o ponto de partida. Anote de tempos em tempos e o cliente vê a evolução. Deixe 0 no que não quiser mostrar."),
+        lista.map((m, i) => el("div", { class: "linha-metrica" },
+          campo(i === 0 ? "Data (partida)" : "Data", m, "data", { type: "date" }),
+          campo("Seguidores", m, "seguidores", { type: "number", min: "0", inputmode: "numeric" }),
+          campo("Views em 30 dias", m, "views", { type: "number", min: "0", inputmode: "numeric" }),
+          campo("Publicações", m, "posts", { type: "number", min: "0", inputmode: "numeric" }),
+          el("button", { class: "botao pequeno perigo", "aria-label": "Tirar os números de " + (m.data || "sem data"), onclick: () => { lista.splice(i, 1); redesenhar(); } }, "Tirar"))),
+        el("div", { class: "acoes" }, el("button", {
+          class: "botao pequeno", onclick: () => {
+            const ultimo = lista[lista.length - 1];
+            lista.push({ id: novoId(), data: hoje(), seguidores: ultimo ? ultimo.seguidores : 0, views: ultimo ? ultimo.views : 0, posts: ultimo ? ultimo.posts : 0 });
+            redesenhar();
+          }
+        }, "+ Anotar os números de hoje")));
+    }
+
+    // O que o cliente precisa gravar: vídeos para reagir e roteiros.
+    function blocoGravar(p) {
+      p.gravar = p.gravar || [];
+      const redesenhar = () => { mudou(); desenhar(); };
+      const novo = (tipo) => { p.gravar.unshift({ id: novoId(), tipo, titulo: "", link: "", data: hoje(), obs: "", feito: false }); redesenhar(); };
+      return el("section", { class: "bloco" },
+        el("h2", {}, "Para o cliente gravar"),
+        el("div", { class: "acoes" },
+          el("button", { class: "botao cheio pequeno", onclick: () => novo("react") }, "+ Vídeo para reagir"),
+          el("button", { class: "botao pequeno", onclick: () => novo("roteiro") }, "+ Roteiro")),
+        p.gravar.map((g, i) => el("div", { class: "linha-entrega" },
+          el("div", { class: "grade" },
+            campo("Título", g, "titulo", { placeholder: g.tipo === "roteiro" ? "O maior é o que serve" : "Podcast: \"você só depende de você\"" }),
+            escolha("Pasta", g, "tipo", [["react", "Vídeo para reagir"], ["roteiro", "Roteiro"]]),
+            campo("Data", g, "data", { type: "date" }),
+            el("label", { class: "campo marcar" },
+              el("input", { type: "checkbox", checked: g.feito, onchange: (ev) => { g.feito = ev.target.checked; mudou(); } }),
+              "Já gravou")),
+          campo(g.tipo === "roteiro" ? "Link do roteiro (Docs, Drive...)" : "Link do vídeo (Instagram, YouTube...)", g, "link", { placeholder: "https://" }),
+          campo("Recado (frase de abertura, versículos, frase final...)", g, "obs", { tag: "textarea" }),
+          el("div", { class: "acoes" }, el("button", { class: "botao pequeno perigo", onclick: () => { p.gravar.splice(i, 1); redesenhar(); } }, "Tirar")))),
+        p.gravar.length ? null : el("p", { class: "vazio" }, "Nada para gravar ainda."));
+    }
+
+    function blocoPeriodo(p) {
+      const tiposCombinados = [...new Set([...p.combinado.map((i) => i.tipo), ...p.entregas.map((e) => e.tipo)])].filter(Boolean);
+      const tipos = tiposCombinados.length ? tiposCombinados : TIPOS;
+      const redesenhar = () => { mudou(); desenhar(); };
+      return [
+        el("nav", { class: "abas" },
+          atual.periodos.map((x, i) => el("button", { class: "botao pequeno aba", "aria-pressed": String(i === periodo), onclick: () => { periodo = i; desenhar(); } }, x.nome || "Sem nome")),
+          el("button", { class: "botao pequeno aba", onclick: () => { atual.periodos.push(novoPeriodo()); periodo = atual.periodos.length - 1; redesenhar(); } }, "+ Novo mês")),
+
+        el("section", { class: "bloco" },
+          el("h2", {}, "O que foi combinado"),
+          campo("Nome do período", p, "nome", { placeholder: "Janeiro 2027 ou Evento X" }),
+          el("datalist", { id: "tipos" }, TIPOS.map((t) => el("option", { value: t }))),
+          p.combinado.map((item, i) => {
+            let nomeAntigo = item.tipo;
+            const linha = el("div", { class: "linha-comb" },
+              campo("Tipo", item, "tipo", { list: "tipos" }),
+              campo("Quantidade", item, "qtd", { type: "number", min: "0", inputmode: "numeric" }),
+              el("button", { class: "botao pequeno perigo", "aria-label": "Tirar " + (item.tipo || "item"), onclick: () => { p.combinado.splice(i, 1); redesenhar(); } }, "Tirar"));
+            // Renomear o tipo leva as entregas junto (só quando termina de digitar).
+            linha.querySelector("input").addEventListener("change", () => {
+              if (nomeAntigo && item.tipo) p.entregas.forEach((e) => { if (e.tipo === nomeAntigo) e.tipo = item.tipo; });
+              nomeAntigo = item.tipo;
+              setTimeout(desenhar);
+            });
+            return linha;
+          }),
+          el("div", { class: "acoes" }, el("button", { class: "botao pequeno", onclick: () => { p.combinado.push({ tipo: "", qtd: 1 }); redesenhar(); } }, "+ Outro item")),
+          el("div", { class: "grade" },
+            campo("Meta de views (deixe 0 para esconder)", p, "metaViews", { type: "number", min: "0", inputmode: "numeric" }),
+            campo("Views alcançadas", p, "views", { type: "number", min: "0", inputmode: "numeric" }))),
+
+        blocoGravar(p),
+
+        el("section", { class: "bloco" },
+          el("h2", {}, "Entregas"),
+          el("p", { class: "dica" }, "Vídeos editados e carrosséis. Cole o link do Drive e salve: aparece na hora na pasta certa do cliente."),
+          el("div", { class: "acoes" }, el("button", {
+            class: "botao cheio pequeno", onclick: () => {
+              p.entregas.unshift({ id: novoId(), tipo: tipos[0], titulo: "", link: "", data: hoje(), status: "entregue", obs: "" });
+              redesenhar();
+            }
+          }, "+ Nova entrega")),
+          p.entregas.map((e, i) => el("div", { class: "linha-entrega" },
+            el("div", { class: "grade" },
+              campo("Título", e, "titulo", { placeholder: "Reel 1: antes e depois" }),
+              escolha("Tipo", e, "tipo", tipos.map((t) => [t, t])),
+              escolha("Situação", e, "status", Object.entries(STATUS)),
+              campo("Data", e, "data", { type: "date" })),
+            campo("Link do arquivo (Drive, YouTube...)", e, "link", { placeholder: "https://drive.google.com/..." }),
+            campo("Recado sobre esta entrega (opcional)", e, "obs"),
+            el("div", { class: "acoes" }, el("button", { class: "botao pequeno perigo", onclick: () => { p.entregas.splice(i, 1); redesenhar(); } }, "Tirar entrega")))),
+          p.entregas.length ? null : el("p", { class: "vazio" }, "Nenhuma entrega ainda.")),
+
+        atual.periodos.length > 1 ? el("div", { class: "acoes" }, el("button", {
+          class: "botao pequeno perigo",
+          onclick: () => { atual.periodos.splice(periodo, 1); periodo = atual.periodos.length - 1; redesenhar(); }
+        }, "Apagar o período " + p.nome)) : null
+      ];
+    }
+
+    function desenhar() {
+      const rolagem = scrollY;
+      const lista = el("aside", { class: "clientes" },
+        el("button", { class: "botao vermelho", onclick: criarCliente }, "+ Novo cliente"),
+        clientes.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map((c) => {
+          const ultimo = c.periodos[c.periodos.length - 1];
+          const r = ultimo ? resumo(ultimo) : null;
+          return el("button", { class: "item-cliente", "aria-current": String(!!atual && atual.id === c.id), onclick: () => abrirCliente(c) },
+            el("strong", {}, c.nome),
+            el("small", {}, r && r.combinado ? `${ultimo.nome}: ${r.feitos} de ${r.combinado}` : "Sem combinado"),
+            r && r.combinado ? el("div", { class: "barra" }, el("i", { style: `width:${r.porcento}%` })) : null);
+        }));
+
+      const p = atual && atual.periodos[periodo];
+      const ficha = atual
+        ? el("section", { class: "ficha" },
+          blocoDados(),
+          blocoMetricas(),
+          p ? blocoPeriodo(p) : null,
+          el("div", { class: "acoes salvar-fixo" },
+            el("button", { class: "botao cheio", id: "salvar", disabled: !sujo, onclick: salvar }, sujo ? "Salvar alterações" : "Salvo"),
+            atual.id ? el("button", { class: "botao perigo", onclick: (ev) => apagar(ev.currentTarget) }, "Apagar cliente") : null))
+        : el("p", { class: "vazio" }, clientes.length ? "Escolha um cliente na lista." : "Comece criando o primeiro cliente.");
+
+      app.replaceChildren(el("main", { class: "caixa" },
+        el("header", { class: "topo" }, marca(), el("p", { class: "sobre" }, "Painel de clientes"),
+          el("button", { class: "botao pequeno", onclick: () => { if (!podeSair("sair")) return; sessionStorage.removeItem("painel"); senha = ""; atual = null; telaEntrada(); } }, "Sair")),
+        el("div", { class: "painel" }, lista, ficha)));
+      scrollTo(0, rolagem);
+    }
+
+    addEventListener("beforeunload", (ev) => { if (sujo) ev.preventDefault(); });
+    if (senha) carregar(); else telaEntrada();
+  })();
+  </script>
+</body>
+</html>

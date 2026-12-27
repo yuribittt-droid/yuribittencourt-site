@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0eb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Área do cliente · Yuri Bittencourt</title>
+  <link rel="icon" href="/portal/marca.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,700&display=swap">
+  <link rel="stylesheet" href="/portal/estilo.css">
+  <link rel="stylesheet" href="/portal/temas/caio-telles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="padding:24px">Ative o JavaScript para abrir a sua área.</p></noscript>
+  <script src="/portal/config.js"></script>
+  <script src="/portal/comum.js"></script>
+  <script src="/portal/temas.js"></script>
+  <script>
+  (function () {
+    const { el, chamar, resumo, dataBR, linkSeguro, marca, STATUS, singular } = Portal;
+    const app = document.getElementById("app");
+    const lerSlug = () => decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+    const chave = (slug) => "portal:" + slug;
+    const DIRECT = "https://ig.me/m/yuri_bittencourt1";
+    const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const ORDEM = { entregue: 0, aprovar: 1, producao: 2 };
+    let cliente, periodoAtual, tema;
+    let pastaGravar = null, pastaEntrega = null;  // pasta aberta em cada grupo (null: escolhe sozinha)
+    const numero = (v) => v.toLocaleString("pt-BR");
+
+    // Alguns clientes têm visual exclusivo (ver portal/temas.js).
+    function vestir(slug) {
+      const temas = window.PORTAL_TEMAS || {};
+      tema = Object.prototype.hasOwnProperty.call(temas, slug) ? temas[slug] : null;
+      if (tema) document.documentElement.dataset.tema = slug;
+      else delete document.documentElement.dataset.tema;
+      document.querySelector('meta[name="theme-color"]').content = tema ? tema.corBarra : "#f3f0eb";
+      // Visual exclusivo abre no escuro; o claro fica guardado se o cliente escolher.
+      if (tema && localStorage.getItem("modo:" + slug) === "claro") document.documentElement.dataset.modo = "claro";
+      else delete document.documentElement.dataset.modo;
+    }
+
+    function botaoModo() {
+      const raiz = document.documentElement;
+      const rotulo = () => raiz.dataset.modo === "claro" ? "Mudar para o modo escuro" : "Mudar para o modo claro";
+      const botao = el("button", { class: "modo", type: "button", "aria-label": rotulo(), title: rotulo(), onclick: () => {
+        localStorage.setItem("modo:" + cliente.slug, raiz.dataset.modo === "claro" ? "escuro" : "claro");
+        vestir(cliente.slug);
+        botao.setAttribute("aria-label", rotulo());
+        botao.title = rotulo();
+      } }, el("span", {}));
+      return botao;
+    }
+
+    const externo = (href, classe, ...filhos) => el("a", { class: classe, href, target: "_blank", rel: "noopener noreferrer" }, ...filhos);
+    // Tirinha de clipes: o mesmo desenho da timeline do mês.
+    const fita = () => el("div", { class: "fita", "aria-hidden": "true" },
+      [["entregue", 3], ["entregue", 2], ["aprovar", 1], ["producao", 2], ["", 3]].map(([c, f]) => el("i", { class: c, style: `flex:${f}` })));
+
+    function telaEntrada(mensagem) {
+      document.documentElement.style.removeProperty("--destaque");
+      const slug = lerSlug();
+      vestir(slug);
+      const campoSlug = el("input", { name: "username", autocomplete: "username", value: slug, required: true, autocapitalize: "none", spellcheck: "false" });
+      const campoCodigo = el("input", { name: "password", type: "password", autocomplete: "current-password", required: true, autocapitalize: "characters" });
+      const erro = el("p", { class: "erro", role: "alert" }, mensagem || "");
+      const botao = el("button", { class: "botao cheio", type: "submit" }, "Entrar na minha área");
+      const formulario = el("form", {
+        onsubmit: async (ev) => {
+          ev.preventDefault();
+          botao.disabled = true;
+          erro.textContent = "";
+          const erroEntrada = await abrir(campoSlug.value.trim().toLowerCase(), campoCodigo.value);
+          if (erroEntrada) { erro.textContent = erroEntrada; botao.disabled = false; }
+        }
+      },
+        tema
+          ? [el("img", { class: "foto", src: tema.foto, alt: "" }), el("p", { class: "assinatura" }, tema.lema)]
+          : [fita(), marca()],
+        el("p", { class: "sobre" }, "Central do cliente"),
+        el("h1", {}, "Seu projeto, ", el("em", {}, "em dia.")),
+        el("label", { class: "campo", hidden: !!slug }, "Seu endereço", campoSlug),
+        el("label", { class: "campo" }, "Código de acesso", campoCodigo),
+        erro,
+        botao,
+        tema ? marca() : null
+      );
+      app.replaceChildren(el("main", { class: "entrar" }, formulario));
+      if (slug) campoCodigo.focus(); else campoSlug.focus();
+    }
+
+    async function abrir(slug, codigo) {
+      try {
+        const r = await chamar({ acao: "entrar", slug, codigo });
+        cliente = r.cliente;
+        localStorage.setItem(chave(cliente.slug), codigo);
+        if (lerSlug() !== cliente.slug) history.replaceState(null, "", "#" + cliente.slug);
+        periodoAtual = cliente.periodos.length - 1;
+        pastaGravar = pastaEntrega = null;
+        desenhar(true);
+        return null;
+      } catch (e) {
+        if (e.codigo === "senha") localStorage.removeItem(chave(slug));
+        return e.message;
+      }
+    }
+
+    function sair() {
+      localStorage.removeItem(chave(cliente.slug));
+      cliente = null;
+      telaEntrada();
+    }
+
+    function topo() {
+      const logo = linkSeguro(cliente.logo);
+      const iniciais = cliente.nome.replace(/\(.*?\)/g, "").trim().split(/\s+/).slice(0, 2).map((p) => p.charAt(0)).join("").toUpperCase();
+      return el("header", { class: "topo" },
+        marca(),
+        el("p", { class: "sobre" }, "Central do cliente"),
+        tema ? null : el("div", { class: "quem" },
+          el("span", { class: "avatar" }, logo ? el("img", { src: logo, alt: "", referrerpolicy: "no-referrer" }) : iniciais),
+          el("strong", {}, cliente.nome)),
+        tema ? botaoModo() : null,
+        el("button", { class: "botao pequeno", onclick: sair }, "Sair"));
+    }
+
+    function abertura(periodo) {
+      return el("section", { class: "abertura" },
+        el("div", {},
+          tema ? el("div", { class: "autor" },
+            el("img", { src: tema.foto, alt: "" }),
+            el("div", {}, el("strong", {}, cliente.nome), el("span", {}, tema.usuario))) : null,
+          tema ? el("p", { class: "assinatura" }, tema.lema) : null,
+          el("h1", {}, "Olá, ", el("em", {}, tema ? tema.chamar : cliente.nome)),
+          cliente.mensagem ? el("p", { class: "texto" }, cliente.mensagem) : null),
+        cliente.periodos.length > 1
+          ? el("nav", { class: "meses", "aria-label": "Meses" }, cliente.periodos.map((p, i) =>
+            el("button", { "aria-pressed": String(i === periodoAtual), onclick: () => { periodoAtual = i; pastaGravar = pastaEntrega = null; desenhar(); } }, p.nome)))
+          : periodo ? el("p", { class: "sobre" }, periodo.nome) : null);
+    }
+
+    // O que depende do cliente vem antes de tudo.
+    function espera(periodo) {
+      const itens = periodo.entregas.filter((e) => e.status === "aprovar");
+      if (!itens.length) return null;
+      return el("section", { class: "espera" },
+        el("p", { class: "sobre" }, itens.length === 1 ? "Esperando a sua aprovação" : `${itens.length} esperando a sua aprovação`),
+        itens.map((e) => {
+          const link = linkSeguro(e.link);
+          return el("div", { class: "espera-item" },
+            el("div", {},
+              el("h2", {}, e.titulo || singular(e.tipo)),
+              el("p", { class: "meta" }, [singular(e.tipo), dataBR(e.data)].filter(Boolean).join(" · ")),
+              e.obs ? el("p", { class: "obs" }, e.obs) : null),
+            el("div", { class: "acoes" },
+              link ? externo(link, "botao", "Abrir e revisar") : null,
+              externo(DIRECT, "botao contorno", "Responder no direct")));
+        }));
+    }
+
+    function clipe(e, i) {
+      const atributos = { class: "clipe " + (e ? e.status : ""), style: `--i:${i}` };
+      if (!e) return el("span", atributos);
+      atributos.title = `${e.titulo || singular(e.tipo)}: ${STATUS[e.status]}`;
+      const link = linkSeguro(e.link);
+      if (!link) return el("span", atributos);
+      return el("a", { ...atributos, href: link, target: "_blank", rel: "noopener noreferrer", "aria-label": atributos.title });
+    }
+
+    // A timeline do mês: uma trilha por tipo, um bloco por peça combinada.
+    function timeline(periodo, r) {
+      const linhas = r.linhas.map((l) => ({
+        ...l,
+        itens: periodo.entregas.filter((e) => e.tipo === l.tipo)
+          .sort((a, b) => ORDEM[a.status] - ORDEM[b.status] || (a.data || "").localeCompare(b.data || ""))
+      }));
+      const colunas = Math.max(1, ...linhas.map((l) => Math.max(l.qtd, l.itens.length)));
+      const emBlocos = colunas <= 31;
+      const estilo = `--colunas:${colunas}`;
+      const barra = (parte, todo) => el("div", { class: "barra" }, el("i", { style: `width:${todo ? Math.min(100, Math.round((parte / todo) * 100)) : 100}%` }));
+      const n = (v) => v.toLocaleString("pt-BR", v >= 10000 ? { notation: "compact", maximumFractionDigits: 1 } : {});
+
+      return el("section", { class: "folha" },
+        el("div", { class: "folha-topo" },
+          el("h2", {}, "O que ", el("em", {}, "combinamos")),
+          r.combinado ? el("p", { class: "total" }, el("strong", {}, r.feitos), `de ${r.combinado} entregues`) : null),
+        emBlocos && linhas.length ? el("div", { class: "trilha regua", "aria-hidden": "true" },
+          el("span", {}),
+          el("div", { class: "clipes", style: estilo }, Array.from({ length: colunas }, (_, i) =>
+            el("span", {}, colunas <= 16 || i % 5 === 0 ? i + 1 : ""))),
+          el("span", {})) : null,
+        linhas.map((l) => el("div", { class: "trilha" },
+          el("p", { class: "nome" }, l.tipo),
+          emBlocos
+            ? el("div", { class: "clipes", style: estilo }, Array.from({ length: Math.max(l.qtd, l.itens.length) }, (_, i) => clipe(l.itens[i], i)))
+            : barra(l.feitos, l.qtd),
+          el("p", { class: "conta" }, el("strong", {}, l.feitos), el("small", {}, l.qtd ? " de " + l.qtd : " extra")))),
+        periodo.metaViews ? el("div", { class: "trilha views" },
+          el("p", { class: "nome" }, "Views"),
+          barra(periodo.views, periodo.metaViews),
+          el("p", { class: "conta" }, el("strong", {}, n(periodo.views)), el("small", {}, " de " + n(periodo.metaViews)))) : null,
+        linhas.length ? el("div", { class: "legenda" },
+          [["entregue", "Entregue"], ["aprovar", "Para aprovar"], ["producao", "Em produção"], ["", "A fazer"]].map(([s, nome]) =>
+            el("span", {}, el("i", { class: "q " + s }), nome))) : null);
+    }
+
+    function itemEntrega(e) {
+      const link = linkSeguro(e.link);
+      const data = dataBR(e.data).split("/");
+      return el("article", { class: "entrega" },
+        el("p", { class: "dia" }, data.length === 2
+          ? [el("strong", {}, data[0]), el("span", {}, MESES[Number(data[1]) - 1])]
+          : el("strong", {}, "·")),
+        el("div", {},
+          el("h3", {}, e.titulo || singular(e.tipo)),
+          el("p", { class: "meta" }, singular(e.tipo)),
+          e.obs ? el("p", { class: "obs" }, e.obs) : null),
+        el("p", { class: "situacao" }, el("i", { class: "q " + e.status }), STATUS[e.status]),
+        link ? externo(link, "botao pequeno", "Abrir ↗") : el("span", {}));
+    }
+
+    // Pastas: cartões no alto e, embaixo, o que tem dentro da pasta aberta.
+    function grupoPastas(pastas, aberta, abrir, desenhaItem) {
+      const atual = pastas[aberta];
+      return [
+        el("div", { class: "pastas" }, pastas.map((p, i) =>
+          el("button", { class: "pasta", type: "button", "aria-pressed": String(i === aberta), onclick: () => { abrir(i); desenhar(); } },
+            el("span", { class: "pasta-icone", "aria-hidden": "true" }),
+            el("strong", {}, p.nome),
+            el("small", {}, p.conta)))),
+        atual.itens.length
+          ? el("div", { class: "folha" }, atual.itens.map(desenhaItem))
+          : el("p", { class: "vazio" }, atual.vazio)
+      ];
+    }
+
+    function itemGravar(g) {
+      const link = linkSeguro(g.link);
+      const data = dataBR(g.data).split("/");
+      const nome = g.tipo === "roteiro" ? "Roteiro" : "Vídeo para reagir";
+      return el("article", { class: "entrega" + (g.feito ? " gravado" : "") },
+        el("p", { class: "dia" }, data.length === 2
+          ? [el("strong", {}, data[0]), el("span", {}, MESES[Number(data[1]) - 1])]
+          : el("strong", {}, "·")),
+        el("div", {},
+          el("h3", {}, g.titulo || nome),
+          el("p", { class: "meta" }, nome),
+          g.obs ? el("p", { class: "obs" }, g.obs) : null),
+        el("p", { class: "situacao" }, el("i", { class: "q " + (g.feito ? "entregue" : "aprovar") }), g.feito ? "Gravado" : "Para gravar"),
+        link ? externo(link, "botao pequeno", g.tipo === "roteiro" ? "Abrir ↗" : "Assistir ↗") : el("span", {}));
+    }
+
+    function gravar(periodo) {
+      const lista = periodo.gravar || [];
+      if (!lista.length && !tema) return null;
+      // O que falta gravar vem primeiro, do mais antigo para o mais novo.
+      const ordem = (a, b) => (a.feito - b.feito) || (a.feito ? (b.data || "").localeCompare(a.data || "") : (a.data || "").localeCompare(b.data || ""));
+      const pastas = [
+        ["react", "Vídeos para reagir", "Os vídeos para você reagir aparecem aqui."],
+        ["roteiro", "Roteiros", "Os roteiros para gravar aparecem aqui."]
+      ].map(([tipo, nome, vazio]) => {
+        const itens = lista.filter((g) => g.tipo === tipo).sort(ordem);
+        const falta = itens.filter((g) => !g.feito).length;
+        return { nome, vazio, itens, falta, conta: !itens.length ? "Vazia" : falta ? `${falta} para gravar` : "Tudo gravado" };
+      });
+      if (pastaGravar === null) pastaGravar = Math.max(0, pastas.findIndex((p) => p.falta));
+      return el("section", { class: "secao" },
+        el("div", { class: "secao-topo" }, el("h2", {}, "Para você ", el("em", {}, "gravar"))),
+        grupoPastas(pastas, pastaGravar, (i) => { pastaGravar = i; }, itemGravar));
+    }
+
+    function entregas(periodo) {
+      const tipos = [...new Set([...periodo.combinado.map((c) => c.tipo), ...periodo.entregas.map((e) => e.tipo)])].filter(Boolean);
+      const pastas = ((tema && tema.pastas) || []).map((p) => ({ nome: p.nome, tipos: p.tipos }));
+      for (const t of tipos) if (!pastas.some((p) => p.tipos.includes(t))) pastas.push({ nome: t, tipos: [t] });
+      if (!pastas.length) return el("section", { class: "secao" },
+        el("div", { class: "secao-topo" }, el("h2", {}, "Suas ", el("em", {}, "entregas"))),
+        el("p", { class: "vazio" }, "As entregas aparecem aqui assim que ficarem prontas."));
+      for (const p of pastas) {
+        p.itens = periodo.entregas.filter((e) => p.tipos.includes(e.tipo)).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+        const n = p.itens.length;
+        p.conta = n ? `${n} ${n === 1 ? "entrega" : "entregas"}` : "Vazia";
+        p.vazio = "As entregas desta pasta aparecem aqui assim que ficarem prontas.";
+      }
+      if (pastaEntrega === null) pastaEntrega = Math.max(0, pastas.findIndex((p) => p.itens.length));
+      return el("section", { class: "secao" },
+        el("div", { class: "secao-topo" }, el("h2", {}, "Suas ", el("em", {}, "entregas"))),
+        grupoPastas(pastas, pastaEntrega, (i) => { pastaEntrega = i; }, itemEntrega));
+    }
+
+    // Números do perfil: o primeiro registro é o ponto de partida.
+    function evolucao() {
+      const lista = (cliente.metricas || []).filter((m) => m.data).sort((a, b) => a.data.localeCompare(b.data));
+      const medidas = [["seguidores", "Seguidores"], ["views", "Views em 30 dias"], ["posts", "Publicações"]].map(([chave, nome]) => {
+        const comValor = lista.filter((m) => m[chave] > 0);
+        if (!comValor.length) return null;
+        const inicio = comValor[0], fim = comValor[comValor.length - 1];
+        const diferenca = fim[chave] - inicio[chave];
+        return el("div", { class: "indice" },
+          el("p", { class: "sobre" }, nome),
+          el("p", { class: "numero" }, numero(fim[chave])),
+          comValor.length > 1
+            ? el("p", { class: "variacao" }, `${diferenca >= 0 ? "▲ +" : "▼ "}${numero(diferenca)}`, el("span", {}, ` desde ${dataBR(inicio.data)}`))
+            : el("p", { class: "variacao" }, el("span", {}, "Ponto de partida")),
+          comValor.length > 1 ? el("p", { class: "partida" }, `Começou com ${numero(inicio[chave])}`) : null);
+      }).filter(Boolean);
+      if (!medidas.length) return null;
+      return el("section", { class: "folha numeros" },
+        el("div", { class: "folha-topo" },
+          el("h2", {}, "Sua ", el("em", {}, "evolução")),
+          el("p", { class: "total" }, `Atualizado em ${dataBR(lista[lista.length - 1].data)}`)),
+        el("div", { class: "evolucao", style: `--colunas:${medidas.length}` }, medidas));
+    }
+
+    function desenhar(primeira) {
+      vestir(cliente.slug);
+      if (tema) document.documentElement.style.removeProperty("--destaque");
+      else document.documentElement.style.setProperty("--destaque", cliente.cor);
+      document.title = `${cliente.nome} · Central do cliente`;
+      const periodo = cliente.periodos[periodoAtual];
+      const r = periodo ? resumo(periodo) : null;
+      const partes = [topo(), abertura(periodo)];
+
+      if (!periodo) {
+        partes.push(el("p", { class: "vazio" }, "Seu primeiro mês ainda está sendo montado."));
+      } else {
+        partes.push(espera(periodo));
+        partes.push(evolucao());
+        partes.push(gravar(periodo));
+        partes.push(r.linhas.length || periodo.metaViews
+          ? timeline(periodo, r)
+          : el("p", { class: "vazio" }, tema ? tema.semCombinado : "O combinado deste período aparece aqui."));
+        partes.push(entregas(periodo));
+      }
+
+      partes.push(el("footer", { class: "rodape" },
+        el("div", {}, el("p", { class: "frase" }, tema ? tema.frase : "Alguma dúvida ou ajuste?"), el("span", {}, "Yuri Bittencourt · Filmmaker & Editor")),
+        externo(DIRECT, "botao cheio", "Falar com o Yuri")));
+      app.replaceChildren(el("main", { class: "caixa" + (primeira ? " entrando" : "") }, partes.filter(Boolean)));
+    }
+
+    async function iniciar() {
+      const slug = lerSlug();
+      const salvo = slug && localStorage.getItem(chave(slug));
+      if (!salvo) return telaEntrada();
+      vestir(slug);
+      app.replaceChildren(el("main", { class: "entrar" }, el("div", { class: "cartao-entrada" }, marca(), el("p", { class: "sobre" }, "Abrindo sua área"))));
+      const erro = await abrir(slug, salvo);
+      if (erro) telaEntrada(erro);
+    }
+
+    addEventListener("hashchange", iniciar);
+    iniciar();
+  })();
+  </script>
+</body>
+</html>

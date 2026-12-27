@@ -1,0 +1,324 @@
+:root {
+  color-scheme: dark;
+  --ivory: #f9f0e9;
+  --muted: #d5c7c7;
+  --accent: #ff5b43;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: max(1.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: #110e17;
+  color: var(--ivory);
+  font: 1rem/1.45 var(--sans);
+}
+
+.central {
+  width: min(100%, 33rem);
+  padding: .5rem;
+  border: 1px solid #ede3e01f;
+  border-radius: 1.45rem;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.profile {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(15rem, 55vw, 19rem);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.04rem;
+  background: linear-gradient(110deg, #231823 12%, #222938 71%);
+  border: 1px solid #b6cce337;
+  box-shadow: 0 1rem 3.7rem #10080f79;
+}
+
+.profile-image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 74%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 17%;
+  filter: saturate(.89) brightness(.9);
+  mask-image: linear-gradient(90deg, transparent, #000 33%);
+}
+
+.profile::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #15101bef 0%, #17121985 29%, #150c1605 62%),
+    linear-gradient(97deg, #221623 3%, #21172155 43%, transparent 76%);
+  content: "";
+}
+
+.profile-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.13rem, 5vw, 1.85rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .65rem;
+  color: #f5dfd5;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.3rem;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.45rem, 10vw, 4.1rem);
+  font-weight: 740;
+  line-height: .91;
+  letter-spacing: -.073em;
+}
+
+h1 em {
+  display: block;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.062em;
+}
+
+.role { margin: .8rem 0 0; color: #e8d8d3; }
+
+.destinations ul {
+  display: grid;
+  gap: .5rem;
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 6.55rem;
+  padding: .9rem clamp(.9rem, 4.2vw, 1.3rem);
+  border: 1px solid #f5e5e62c;
+  border-radius: 1.04rem;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: #ff5b432a;
+  transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -4px;
+}
+
+.card-copy { z-index: 1; display: grid; gap: .3rem; width: fit-content; }
+.card-copy strong { font-size: clamp(1.42rem, 5.55vw, 1.9rem); line-height: 1.05; letter-spacing: -.035em; }
+.card-copy span { color: var(--muted); font-size: .9375rem; line-height: 1.25; }
+
+.card-portfolio {
+  border-color: #ff8b7359;
+  background: #2b1a1f;
+}
+
+.card-portfolio .card-copy { max-width: 65%; }
+
+.film-still {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 43%;
+  transition: transform .34s ease;
+}
+
+.card-portfolio::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #25191e 30%, #25191ef0 48%, #1c151b20 76%),
+    linear-gradient(0deg, #28141d42, transparent 60%);
+  content: "";
+}
+
+.card-reelza {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .65rem;
+  border-color: #7ee2cd40;
+  background:
+    radial-gradient(ellipse at 90% 118%, #2b8c794f, transparent 59%),
+    linear-gradient(120deg, #1a2527, #151c22 75%);
+}
+
+.card-reelza .card-copy span { color: #c5d7d2; }
+
+.reelza-mark {
+  width: clamp(3.25rem, 14vw, 4.35rem);
+  height: auto;
+  border: 1px solid #93e9d45c;
+  border-radius: 28%;
+  box-shadow: 0 .25rem 1.85rem #51dbb92e;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-2px); box-shadow: 0 .58rem 1.5rem #08060963; }
+  .card-portfolio:hover { border-color: #ff826c; }
+  .card-portfolio:hover .film-still { transform: scale(1.055); }
+  .card-reelza:hover { border-color: #83e3ce; }
+}
+
+.card:active { transform: scale(.985); }
+
+@media (max-width: 350px) {
+  body { padding-inline: .65rem; }
+  h1 { font-size: 2.35rem; }
+  .profile { min-height: 13rem; }
+  .card-copy span { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .film-still { transition: none; }
+  .card:hover, .card:active, .card-portfolio:hover .film-still { transform: none; }
+}
+
+.ambience {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: #110e17;
+}
+
+.ambience-photo {
+  position: absolute;
+  inset: -18%;
+  background: url("/links/yuri-bru07178.jpg") 67% 28% / cover no-repeat;
+  filter: blur(clamp(30px, 7vw, 89px)) saturate(1.03) brightness(.43);
+  opacity: .83;
+}
+
+.ambience::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 78% 22%, #1f51655c, transparent 60%),
+    radial-gradient(ellipse at 12% 71%, #74293c72, transparent 59%),
+    radial-gradient(ellipse at 70% 92%, #3620447a, transparent 53%),
+    radial-gradient(ellipse at 52% 44%, transparent 30%, #0c091799 94%);
+  content: "";
+}
+
+.light-band {
+  position: absolute;
+  z-index: 2;
+  width: clamp(18rem, 58vw, 63rem);
+  height: clamp(2.1rem, 8vw, 6.3rem);
+  border-radius: 50%;
+  opacity: .79;
+  filter: blur(9px);
+}
+
+.light-band--cyan {
+  top: 8%;
+  right: -23%;
+  transform: rotate(-29deg);
+  background: linear-gradient(180deg, transparent, #4153ae3b 22%, #377bba51 42%, #72d2ec88 51%, #427e8b33 66%, transparent);
+}
+
+.light-band--copper {
+  bottom: 12%;
+  left: -28%;
+  transform: rotate(-27deg);
+  background: linear-gradient(180deg, transparent, #9d314538 27%, #f879575c 49%, #f2975e31 60%, #b24b6b29 76%, transparent);
+}
+
+.light-arc {
+  position: absolute;
+  z-index: 2;
+  width: clamp(12rem, 39vw, 34rem);
+  height: clamp(4.4rem, 14vw, 12rem);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  filter: blur(.65px);
+}
+
+.light-arc--cyan {
+  right: -8%;
+  top: 6%;
+  transform: rotate(-30deg);
+  border-top-color: #96daf68a;
+  box-shadow: inset 0 .3rem .7rem -.61rem #7b87e9c9;
+  mask-image: linear-gradient(85deg, transparent 4%, #000 58%, transparent 97%);
+}
+
+.light-arc--copper {
+  bottom: 6%;
+  left: -19%;
+  transform: rotate(-29deg);
+  border-bottom-color: #f49e7d9e;
+  box-shadow: inset 0 -.3rem .72rem -.59rem #f58e637d;
+  mask-image: linear-gradient(75deg, transparent 8%, #000 57%, transparent 94%);
+}
+
+.glints {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    radial-gradient(circle at 17% 13%, #b5d9fa8c 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 8%, #9fe1fa99 0 1px, transparent 2.3px),
+    radial-gradient(circle at 90% 29%, #bba5fd70 0 1.2px, transparent 2.8px),
+    radial-gradient(circle at 12% 86%, #ffb29588 0 1px, transparent 2.7px),
+    radial-gradient(circle at 21% 92%, #ed98736a 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 88%, #be94fc8f 0 1px, transparent 3.8px);
+  opacity: .74;
+}
+
+.card-portfolio { box-shadow: 0 .65rem 1.9rem #140a154f; }
+.card-reelza { box-shadow: 0 .65rem 1.9rem #0c0b144f; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-still { animation: film-in .65s ease-out backwards; }
+  .light-band { animation: light-in 1.15s ease-out backwards; }
+  @keyframes film-in { from { opacity: .18; } to { opacity: 1; } }
+  @keyframes light-in { from { opacity: .13; } }
+}
+
+@media (max-width: 350px) {
+  .profile-image { width: 76%; object-position: 57% 13%; }
+}
+
+.profile > .eyebrow {
+  position: absolute;
+  z-index: 1;
+  inset: clamp(1rem, 4.5vw, 1.45rem) auto auto clamp(1.13rem, 5vw, 1.85rem);
+  margin: 0;
+}
